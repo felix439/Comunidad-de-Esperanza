@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── Tokens ─────────────────────────
+   Color: 60 canvas · 30 superficies · 10 acento (azul del logo).
+   Tipografía: pesos 400/500/600. Movimiento: 100/150/200/300ms. */
+:root {
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #edf1f6;
+  --ink: #121b27;
+  --muted: #475467;
+  --line: rgb(18 27 39 / 0.11);
+  --accent: #1b6fb5; /* 5.2:1 sobre blanco */
+  --on-accent: #ffffff;
+  --accent-soft: rgb(27 111 181 / 0.09);
+  --shadow-soft: 0 1px 3px rgb(18 27 39 / 0.06), 0 8px 24px -12px rgb(18 27 39 / 0.07);
+
+  --motion-100: 100ms;
+  --motion-150: 150ms;
+  --motion-200: 200ms;
+  --motion-300: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --vp-wide: 1280px;
+  --header-h: 72px;
+}
+
+.dark {
+  --canvas: #0c141f;
+  --surface: #121c2a;
+  --surface-2: #182435;
+  --ink: #eaf0f8;
+  --muted: #a6b4c7;
+  --line: rgb(234 240 248 / 0.13);
+  --accent: #5bb0f0;
+  --on-accent: #07111c;
+  --accent-soft: rgb(91 176 240 / 0.12);
+  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* El héroe y la cabecera sobre la foto siempre son oscuros, en ambos modos */
+.stage-scope {
+  --ink: #f3f7fc;
+  --muted: #cbd6e4;
+  --line: rgb(255 255 255 / 0.34);
+  --accent: #5bb0f0;
+  --on-accent: #07111c;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --shadow-soft: var(--shadow-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ───────────── Escala tipográfica (Minor Third) ───────────── */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+  .t-lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .prose-measure {
+    max-width: 68ch;
+  }
+
+  /* Superficie L1: borde de 1px, sombra suave (<0.08) */
+  .panel {
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0 1.5rem;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color var(--motion-150) var(--ease-out),
+      border-color var(--motion-150) var(--ease-out),
+      opacity var(--motion-150) var(--ease-out);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: border-color var(--motion-150) var(--ease-out);
+  }
+  .field:hover {
+    border-color: color-mix(in srgb, var(--ink) 50%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #c2410c;
+  }
+  .dark .field[aria-invalid="true"] {
+    border-color: #fb923c;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.5rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+/* ───────────── Una sola secuencia de entrada: el héroe ───────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise var(--motion-300) var(--ease-out) both;
+}
+.rise-1 { animation-delay: 100ms; }
+.rise-2 { animation-delay: 200ms; }
+.rise-3 { animation-delay: 300ms; }
+
+.scroll-hide {
+  scrollbar-width: none;
+}
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───────────── Movimiento reducido ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+  .btn,
+  .field {
+    transition: none;
+  }
+}
