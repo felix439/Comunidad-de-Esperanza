@@ -43,7 +43,7 @@ export function SiteHeader() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-200',
-        overStage ? 'stage-scope bg-transparent text-ink' : 'border-b border-line bg-canvas/95 text-ink',
+        overStage ? 'stage-scope bg-transparent text-ink' : 'border-b border-line bg-canvas text-ink',
       )}
     >
       <div className="flex h-[var(--header-h)] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
